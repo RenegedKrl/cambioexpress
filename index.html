@@ -686,14 +686,13 @@ footer.site a:hover{color:#fff}
 <script>
 const WA = "5511927307716";
 const TEL = "+5511927307716";
-const BASE = "Olá! Vim pelo site da Câmbio Express.";
-const link = m => "https://wa.me/"+WA+"?text="+encodeURIComponent(BASE+(m?" "+m:""));
+const BASE = "Olá! Vim da página e gostaria de mais informações sobre seus serviços.";
+const link = () => "https://wa.me/"+WA+"?text="+encodeURIComponent(BASE);
 const track = o => { (window.dataLayer=window.dataLayer||[]).push({event:"whatsapp_click",origem:o}); if(window.fbq) fbq("track","Contact",{origem:o}); };
 
 document.querySelectorAll("[data-wa]").forEach(el=>{
-  const m = el.dataset.msg || "Gostaria de um orçamento. Meu câmbio está com o seguinte problema:";
-  if(el.tagName==="A"){ el.href=link(m); el.target="_blank"; el.rel="noopener"; }
-  el.addEventListener("click",()=>{ track(el.dataset.wa); if(el.tagName==="BUTTON") window.open(link(m),"_blank"); });
+  if(el.tagName==="A"){ el.href=link(); el.target="_blank"; el.rel="noopener"; }
+  el.addEventListener("click",()=>{ track(el.dataset.wa); if(el.tagName==="BUTTON") window.open(link(),"_blank"); });
 });
 document.querySelectorAll(".map-tabs button").forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});b.closest(".map-wrap").querySelector("iframe").src=b.dataset.map;});
 ["call","call2"].forEach(id=>{const e=document.getElementById(id);if(e)e.href="tel:"+TEL;});
