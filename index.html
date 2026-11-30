@@ -691,7 +691,7 @@ const link = m => "https://wa.me/"+WA+"?text="+encodeURIComponent(BASE+(m?" "+m:
 const track = o => { (window.dataLayer=window.dataLayer||[]).push({event:"whatsapp_click",origem:o}); if(window.fbq) fbq("track","Contact",{origem:o}); };
 
 document.querySelectorAll("[data-wa]").forEach(el=>{
-  const m = el.dataset.msg || "Quero um orçamento.";
+  const m = el.dataset.msg || "Gostaria de um orçamento. Meu câmbio está com o seguinte problema:";
   if(el.tagName==="A"){ el.href=link(m); el.target="_blank"; el.rel="noopener"; }
   el.addEventListener("click",()=>{ track(el.dataset.wa); if(el.tagName==="BUTTON") window.open(link(m),"_blank"); });
 });
