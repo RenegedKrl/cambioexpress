@@ -78,17 +78,17 @@ section{padding:var(--sec) 0}
 .menu-open .menu{opacity:1;transform:none;visibility:visible;transition:opacity .25s,transform .5s cubic-bezier(.2,1.2,.3,1),visibility 0s}
 .menu-in{padding:10px}
 .menu-links{display:grid}
-.menu-links a{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:500;padding:13px 14px;border-radius:14px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .2s}
-.menu-links a:after{content:"→";color:#7FA3FF;opacity:.5;transition:transform .2s,opacity .2s}
-.menu-links a:hover{background:rgba(255,255,255,.07)}
-.menu-links a:hover:after{opacity:1;transform:translateX(3px)}
-.menu-open .menu-links a{opacity:1;transform:none}
+.menu-links :is(a,button){display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:500;padding:13px 14px;border-radius:14px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .2s}
+.menu-links :is(a,button):after{content:"→";color:#7FA3FF;opacity:.5;transition:transform .2s,opacity .2s}
+.menu-links :is(a,button):hover{background:rgba(255,255,255,.07)}
+.menu-links :is(a,button):hover:after{opacity:1;transform:translateX(3px)}
+.menu-open .menu-links :is(a,button){opacity:1;transform:none}
 .menu-foot{padding:10px 14px 8px;border-top:1px solid rgba(255,255,255,.1);margin-top:6px}
 .menu-foot p{color:#AEB4BD;font-size:13px;line-height:1.6}
 .top .brand{display:flex;align-items:center;justify-content:center;flex:none;line-height:0}
 .top img{height:34px;width:auto;object-fit:contain}
 .top nav{display:none;gap:26px;color:#C9CCD1;font-size:15px}
-.top nav a:hover{color:#fff}
+.top nav :is(a,button):hover{color:#fff}
 .top .btn{min-height:42px;padding:0 16px;font-size:15px}
 
 /* herói */
@@ -267,8 +267,8 @@ section{padding:var(--sec) 0}
 .loc-ic svg{width:20px;height:20px}
 .loc-row b{display:block;color:#fff;font-weight:600;font-size:17px;margin:2px 0 6px}
 .loc-row p{color:var(--dmuted);font-size:15px;line-height:1.6}
-.loc-row a{color:var(--dmuted)}
-.loc-row a:hover{color:#fff}
+.loc-row :is(a,button[data-centralkit-open]){color:var(--dmuted)}
+.loc-row :is(a,button[data-centralkit-open]):hover{color:#fff}
 .loc-social{padding:20px 0;border-bottom:1px solid var(--dline);margin-bottom:20px}
 .loc-social small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dmuted);margin-bottom:12px}
 .loc-social div{display:flex;flex-wrap:wrap;gap:10px}
@@ -318,7 +318,7 @@ footer.site a:hover{color:#fff}
 .step:before{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .step.in:before{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d,0s) + .2s)}
 @keyframes pop{from{transform:scale(0)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js [data-r]{opacity:1;transform:none}.menu-links a,.menu-foot{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js [data-r]{opacity:1;transform:none}.menu-links :is(a,button),.menu-foot{opacity:1;transform:none}}
 
 /* ================= DESKTOP ================= */
 @media (min-width:768px){
@@ -384,6 +384,7 @@ footer.site a:hover{color:#fff}
   footer.site .wrap{grid-template-columns:auto 1fr;align-items:center;gap:30px}
 }
 </style>
+<link rel="stylesheet" href="assets/centralkit-bridge.css">
 </head>
 <body>
 
@@ -394,7 +395,7 @@ footer.site a:hover{color:#fff}
       <a href="#sintomas">Problemas</a>
       <a href="#servicos">Serviços</a>
       <a href="#avaliacoes">Avaliações</a>
-      <a href="#contato">Contato</a>
+      <button type="button" data-centralkit-open data-wa="navegacao-contato">Contato</button>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="menu-lbl">Menu</span><span class="burger"><i></i><i></i></span></button>
   </div>
@@ -407,7 +408,7 @@ footer.site a:hover{color:#fff}
       <a href="#avaliacoes">Avaliações</a>
       <a href="#faq">Dúvidas</a>
       <a href="#todos-servicos">Todos os serviços</a>
-      <a href="#contato">Contato</a>
+      <button type="button" data-centralkit-open data-wa="navegacao-contato">Contato</button>
     </nav>
     <div class="menu-foot">
       <p>Seg. a sex. 8h às 18h · sáb. 8h às 12h<br>(11) 92730-7716 · Jundiaí/SP</p>
@@ -426,8 +427,8 @@ footer.site a:hover{color:#fff}
       <p class="lead">Conserto de câmbio automático,<br>híbridos e elétricos em Jundiaí.</p>
       <div class="ctas">
         <div class="cta-primary">
-          <a class="btn btn-ac" data-wa="hero" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Falar com um especialista</a>
-          <a class="payment" data-wa="hero-pagamento" data-msg="Quero saber as condições de pagamento facilitado para o reparo do meu câmbio." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h3"/></svg><span>Pagamento facilitado</span></a>
+          <button type="button" data-centralkit-open class="btn btn-ac" data-wa="hero"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Falar com um especialista</button>
+          <button type="button" data-centralkit-open class="payment" data-wa="hero-pagamento" data-msg="Quero saber as condições de pagamento facilitado para o reparo do meu câmbio."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h3"/></svg><span>Pagamento facilitado</span></button>
         </div>
         <a class="alt" href="#sintomas">Ver problemas comuns</a>
       </div>
@@ -442,12 +443,12 @@ footer.site a:hover{color:#fff}
       <p class="sub">Toque no seu e a mensagem já vai pronta.</p>
     </div>
     <div class="symptoms">
-      <button class="sym" data-wa="sintoma" data-msg="Meu carro está dando tranco nas trocas de marcha."><strong>Tranco na troca de marcha</strong><span>Solavanco na troca, pior com o carro frio.</span></button>
-      <button class="sym" data-wa="sintoma" data-msg="Acendeu a luz do câmbio no painel."><strong>Luz do câmbio acesa</strong><span>O módulo gravou uma falha. A gente lê o código.</span></button>
-      <button class="sym" data-wa="sintoma" data-msg="O carro está patinando, sem força para sair."><strong>Patina ou fica sem força</strong><span>O giro sobe e o carro não anda junto.</span></button>
-      <button class="sym" data-wa="sintoma" data-msg="O carro demora para engatar o D ou a ré."><strong>Demora para engatar o D ou a ré</strong><span>Alguns segundos até o carro responder.</span></button>
-      <button class="sym" data-wa="sintoma" data-msg="O carro entrou em modo de emergência."><strong>Entrou em modo de emergência</strong><span>Travou numa marcha. Rode o mínimo possível.</span></button>
-      <button class="sym other" data-wa="sintoma" data-msg="Meu carro está com outro problema no câmbio. Vou explicar:"><strong>É outra coisa</strong><small>Contar o que está acontecendo</small></button>
+      <button class="sym" data-wa="sintoma" data-msg="Meu carro está dando tranco nas trocas de marcha." type="button" data-centralkit-open><strong>Tranco na troca de marcha</strong><span>Solavanco na troca, pior com o carro frio.</span></button>
+      <button class="sym" data-wa="sintoma" data-msg="Acendeu a luz do câmbio no painel." type="button" data-centralkit-open><strong>Luz do câmbio acesa</strong><span>O módulo gravou uma falha. A gente lê o código.</span></button>
+      <button class="sym" data-wa="sintoma" data-msg="O carro está patinando, sem força para sair." type="button" data-centralkit-open><strong>Patina ou fica sem força</strong><span>O giro sobe e o carro não anda junto.</span></button>
+      <button class="sym" data-wa="sintoma" data-msg="O carro demora para engatar o D ou a ré." type="button" data-centralkit-open><strong>Demora para engatar o D ou a ré</strong><span>Alguns segundos até o carro responder.</span></button>
+      <button class="sym" data-wa="sintoma" data-msg="O carro entrou em modo de emergência." type="button" data-centralkit-open><strong>Entrou em modo de emergência</strong><span>Travou numa marcha. Rode o mínimo possível.</span></button>
+      <button class="sym other" data-wa="sintoma" data-msg="Meu carro está com outro problema no câmbio. Vou explicar:" type="button" data-centralkit-open><strong>É outra coisa</strong><small>Contar o que está acontecendo</small></button>
     </div>
   </div>
 </section>
@@ -461,11 +462,11 @@ footer.site a:hover{color:#fff}
     <div class="services">
       <article class="svc">
         <img loading="lazy" decoding="async" src="assets/ig/DbJOhFKRZUY.webp" alt="Câmbio automático aberto na bancada">
-        <div><h3>Reparo de câmbio automático</h3><p>DSG, CVT e automatizado, inclusive em híbridos e elétricos. Todas as marcas.</p><a class="more" data-wa="servico" data-msg="Quero orçar o reparo do meu câmbio automático." href="#">Pedir orçamento</a></div>
+        <div><h3>Reparo de câmbio automático</h3><p>DSG, CVT e automatizado, inclusive em híbridos e elétricos. Todas as marcas.</p><button type="button" data-centralkit-open class="more" data-wa="servico" data-msg="Quero orçar o reparo do meu câmbio automático.">Pedir orçamento</button></div>
       </article>
       <article class="svc">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=480&q=60&auto=format&fm=webp" alt="Troca de óleo do câmbio">
-        <div><h3>Troca de óleo do câmbio</h3><p>Feita com máquina própria para câmbio automático.</p><a class="more" data-wa="servico" data-msg="Quero orçar a troca de óleo do câmbio." href="#">Pedir orçamento</a></div>
+        <div><h3>Troca de óleo do câmbio</h3><p>Feita com máquina própria para câmbio automático.</p><button type="button" data-centralkit-open class="more" data-wa="servico" data-msg="Quero orçar a troca de óleo do câmbio.">Pedir orçamento</button></div>
       </article>
     </div>
   </div>
@@ -482,8 +483,8 @@ footer.site a:hover{color:#fff}
         <p>Buscamos e devolvemos em Jundiaí e região. Carro parado? A gente ajuda com o guincho. Também atendemos Campinas e São Paulo.</p>
       </div>
       <div class="btns">
-        <a class="btn btn-white" data-wa="leva-traz" data-msg="Preciso do leva e traz para o meu carro." href="#">Pedir leva e traz</a>
-        <a class="call-link" id="call2" href="#">ou ligue (11) 92730-7716</a>
+        <button type="button" data-centralkit-open class="btn btn-white" data-wa="leva-traz" data-msg="Preciso do leva e traz para o meu carro.">Pedir leva e traz</button>
+        <button type="button" data-centralkit-open class="call-link" id="call2" data-wa="telefone-leva-traz">ou ligue (11) 92730-7716</button>
       </div>
     </div>
   </div>
@@ -624,10 +625,10 @@ footer.site a:hover{color:#fff}
       <div class="loc-card">
         <div class="loc-row"><span class="loc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Duas unidades</b><p>R. Armando Davini, 55<br>Jundiaí · SP<br><a class="loc-go" href="https://www.google.com/maps/search/?api=1&query=R.+Armando+Davini+55+Jundia%C3%AD" target="_blank" rel="noopener">Como chegar</a></p><p class="loc-2">R. Diácono Evaristo Bartolomeu, 183<br>Parque Residencial Jundiaí · Jundiaí · SP<br><a class="loc-go" href="https://www.google.com/maps/search/?api=1&query=R.+Di%C3%A1cono+Evaristo+Bartolomeu+183+Jundia%C3%AD" target="_blank" rel="noopener">Como chegar</a></p></div></div>
         <div class="loc-row"><span class="loc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Horário de atendimento</b><p>Segunda a sexta · 8h às 18h<br>Sábado · 8h às 12h</p></div></div>
-        <div class="loc-row"><span class="loc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Telefone</b><p><a id="call" href="#">(11) 92730-7716</a></p></div></div>
+        <div class="loc-row"><span class="loc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Telefone</b><p><button type="button" data-centralkit-open id="call" data-wa="telefone-contato">(11) 92730-7716</button></p></div></div>
         <div class="loc-row"><span class="loc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><div><b>Nota no Google</b><p><span class="stars">★★★★★</span> 4,9 de média</p></div></div>
         <div class="loc-social"><small>Acompanhe a oficina</small><div><a class="chip" href="https://www.instagram.com/cambioexpress01/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></div></div>
-        <a class="btn btn-wa btn-full" data-wa="contato" data-msg="Quero agendar um horário na oficina." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Agendar no WhatsApp</a>
+        <button type="button" data-centralkit-open class="btn btn-wa btn-full" data-wa="contato" data-msg="Quero agendar um horário na oficina."><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Agendar no WhatsApp</button>
       </div>
       <!-- TROCAR: somar foto da fachada quando o cliente mandar -->
       <div class="map-wrap"><div class="map-tabs" role="group" aria-label="Unidade no mapa"><button class="on" data-map="https://www.google.com/maps?q=R.+Armando+Davini,+55,+Jundia%C3%AD+-+SP&output=embed" aria-pressed="true">Armando Davini</button><button data-map="https://www.google.com/maps?q=R.+Di%C3%A1cono+Evaristo+Bartolomeu,+183,+Jundia%C3%AD+-+SP&output=embed" aria-pressed="false">Diácono Evaristo</button></div><div class="map"><iframe title="Mapa da Câmbio Express" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Armando+Davini,+55,+Jundia%C3%AD+-+SP&output=embed"></iframe></div></div>
@@ -640,7 +641,7 @@ footer.site a:hover{color:#fff}
   <div class="wrap faq-wrap">
     <div class="head">
       <h2>Dúvidas comuns</h2>
-      <div><a class="more" data-wa="faq" data-msg="Tenho uma dúvida sobre o meu câmbio:" href="#">Mandar outra pergunta</a></div>
+      <div><button type="button" data-centralkit-open class="more" data-wa="faq" data-msg="Tenho uma dúvida sobre o meu câmbio:">Mandar outra pergunta</button></div>
     </div>
     <div class="faq">
       <details name="faq"><summary>Quanto custa arrumar o câmbio?</summary><p>Depende do defeito e do câmbio do carro. Por isso o diagnóstico vem antes: você recebe o valor e decide se quer fazer.</p></details>
@@ -653,14 +654,14 @@ footer.site a:hover{color:#fff}
   <div class="wrap">
     <div class="head"><h2>Todos os nossos serviços</h2><p class="sub">Toque no serviço para pedir orçamento.</p></div>
     <div class="tiles">
-      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar o reparo do meu câmbio automático."><img loading="lazy" decoding="async" src="assets/ig/DbJOhFKRZUY.webp" alt=""><span><b>Câmbio automático</b><small>Reparo completo, com teste antes de devolver.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar o reparo do meu câmbio manual."><img loading="lazy" decoding="async" src="assets/video/DbTsPnJp6vy.webp" alt=""><span><b>Câmbio manual</b><small>Marcha arranhando, dura ou escapando.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Meu carro tem câmbio DSG/CVT/automatizado e preciso de orçamento."><img loading="lazy" decoding="async" src="assets/ig/Db6xWc6tRbK.webp" alt=""><span><b>DSG, CVT e automatizado</b><small>Dupla embreagem, CVT e câmbios automatizados.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Tenho um carro híbrido/elétrico e preciso de orçamento no câmbio."><img loading="lazy" decoding="async" src="assets/video/DcMuYmHJjKy.webp" alt=""><span><b>Híbridos e elétricos</b><small>Câmbio e transmissão de carros híbridos e elétricos.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar a troca de óleo do câmbio."><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=320&q=60&auto=format&fm=webp" alt=""><span><b>Troca de óleo do câmbio</b><small>Óleo e filtro do câmbio automático.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Preciso de reparo ou compra de mecatrônica."><img loading="lazy" decoding="async" src="assets/ig/DbGke-hxpUV.webp" alt=""><span><b>Mecatrônicas</b><small>Reparo e venda, com teste em bancada.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Preciso de reparo, compra ou clonagem de módulo TCM."><img loading="lazy" decoding="async" src="assets/ig/DcZ0sQTtQYz.webp" alt=""><span><b>Módulos TCM</b><small>Reparo, venda e clonagem do módulo do câmbio.</small></span></button>
-      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar a revisão: óleo do motor e filtros."><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=320&q=60&auto=format&fm=webp" alt=""><span><b>Revisão do ano</b><small>Óleo do motor e filtros.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar o reparo do meu câmbio automático." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="assets/ig/DbJOhFKRZUY.webp" alt=""><span><b>Câmbio automático</b><small>Reparo completo, com teste antes de devolver.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar o reparo do meu câmbio manual." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="assets/video/DbTsPnJp6vy.webp" alt=""><span><b>Câmbio manual</b><small>Marcha arranhando, dura ou escapando.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Meu carro tem câmbio DSG/CVT/automatizado e preciso de orçamento." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="assets/ig/Db6xWc6tRbK.webp" alt=""><span><b>DSG, CVT e automatizado</b><small>Dupla embreagem, CVT e câmbios automatizados.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Tenho um carro híbrido/elétrico e preciso de orçamento no câmbio." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="assets/video/DcMuYmHJjKy.webp" alt=""><span><b>Híbridos e elétricos</b><small>Câmbio e transmissão de carros híbridos e elétricos.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar a troca de óleo do câmbio." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=320&q=60&auto=format&fm=webp" alt=""><span><b>Troca de óleo do câmbio</b><small>Óleo e filtro do câmbio automático.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Preciso de reparo ou compra de mecatrônica." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="assets/ig/DbGke-hxpUV.webp" alt=""><span><b>Mecatrônicas</b><small>Reparo e venda, com teste em bancada.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Preciso de reparo, compra ou clonagem de módulo TCM." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="assets/ig/DcZ0sQTtQYz.webp" alt=""><span><b>Módulos TCM</b><small>Reparo, venda e clonagem do módulo do câmbio.</small></span></button>
+      <button class="tile" data-wa="todos-servicos" data-msg="Quero orçar a revisão: óleo do motor e filtros." type="button" data-centralkit-open><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=320&q=60&auto=format&fm=webp" alt=""><span><b>Revisão do ano</b><small>Óleo do motor e filtros.</small></span></button>
     </div>
   </div>
 </section>
@@ -677,18 +678,7 @@ footer.site a:hover{color:#fff}
 <svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol></svg>
 
 <script>
-const WA = "5511927307716";
-const TEL = "+5511927307716";
-const BASE = "Olá! Vim da página e gostaria de mais informações sobre seus serviços.";
-const link = () => "https://wa.me/"+WA+"?text="+encodeURIComponent(BASE);
-const track = o => { (window.dataLayer=window.dataLayer||[]).push({event:"whatsapp_click",origem:o}); if(window.fbq) fbq("track","Contact",{origem:o}); };
-
-document.querySelectorAll("[data-wa]").forEach(el=>{
-  if(el.tagName==="A"){ el.href=link(); el.target="_blank"; el.rel="noopener"; }
-  el.addEventListener("click",()=>{ track(el.dataset.wa); if(el.tagName==="BUTTON") window.open(link(),"_blank"); });
-});
 document.querySelectorAll(".map-tabs button").forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});b.closest(".map-wrap").querySelector("iframe").src=b.dataset.map;});
-["call","call2"].forEach(id=>{const e=document.getElementById(id);if(e)e.href="tel:"+TEL;});
 
 
 const revs=document.querySelector(".reviews");
@@ -739,10 +729,10 @@ if(giant&&!reduced)addEventListener("scroll",()=>{if(scrollY<innerHeight)giant.s
 if(!reduced&&matchMedia("(pointer:fine)").matches)document.querySelectorAll(".btn,.menu-btn,.play-round").forEach(el=>{el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();el.style.translate=((e.clientX-r.left-r.width/2)*.18)+"px "+((e.clientY-r.top-r.height/2)*.25)+"px";});el.addEventListener("mouseleave",()=>{el.style.translate="";});});
 /* menu */
 const menuBtn=document.getElementById("menuBtn"),menu=document.getElementById("menu");
-const setMenu=o=>{document.documentElement.classList.toggle("menu-open",o);menuBtn.setAttribute("aria-expanded",o);menu.setAttribute("aria-hidden",!o);menuBtn.querySelector(".menu-lbl").textContent=o?"Fechar":"Menu";if(o)menu.querySelectorAll(".menu-links a").forEach((a,i)=>a.style.transitionDelay=(.05+i*.04)+"s");else{const l=[...menu.querySelectorAll(".menu-links a")];l.forEach((a,i)=>a.style.transitionDelay=((l.length-1-i)*.03)+"s");}};
+const setMenu=o=>{document.documentElement.classList.toggle("menu-open",o);menuBtn.setAttribute("aria-expanded",o);menu.setAttribute("aria-hidden",!o);menuBtn.querySelector(".menu-lbl").textContent=o?"Fechar":"Menu";if(o)menu.querySelectorAll(".menu-links :is(a,button)").forEach((a,i)=>a.style.transitionDelay=(.05+i*.04)+"s");else{const l=[...menu.querySelectorAll(".menu-links :is(a,button)")];l.forEach((a,i)=>a.style.transitionDelay=((l.length-1-i)*.03)+"s");}};
 menuBtn.addEventListener("click",e=>{e.stopPropagation();setMenu(!document.documentElement.classList.contains("menu-open"));});
 document.addEventListener("click",e=>{if(document.documentElement.classList.contains("menu-open")&&!menu.contains(e.target))setMenu(false);});
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+menu.querySelectorAll("a,button[data-centralkit-open]").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false);});
 
 /* desempenho: vídeo do herói só depois que a página abriu; prévias só quando aparecem */
@@ -758,6 +748,7 @@ function onScroll(){
 }
 addEventListener("scroll",onScroll,{passive:true}); onScroll();
 </script>
+<script defer src="assets/centralkit-bridge.js"></script>
 <script async src="https://centralkit.com.br/embed.js" data-centralkit="4dbeca7a" data-api="https://gomtatqyudeoorkuofiv.supabase.co/functions/v1"></script>
 </body>
 </html>
